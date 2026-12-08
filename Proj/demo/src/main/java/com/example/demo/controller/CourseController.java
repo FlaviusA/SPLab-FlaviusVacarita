@@ -1,9 +1,11 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.CourseSummary;
 import com.example.demo.model.Chapter;
 import com.example.demo.model.Course;
 import com.example.demo.repository.ChapterRepository;
 import com.example.demo.repository.CourseRepository;
+import com.example.demo.service.SummaryService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -16,10 +18,13 @@ public class CourseController {
 
     private final CourseRepository courseRepository;
     private final ChapterRepository chapterRepository;
+    private final SummaryService summaryService;
 
-    public CourseController(CourseRepository courseRepository, ChapterRepository chapterRepository) {
+    public CourseController(CourseRepository courseRepository, ChapterRepository chapterRepository,
+                            SummaryService summaryService) {
         this.courseRepository = courseRepository;
         this.chapterRepository = chapterRepository;
+        this.summaryService = summaryService;
     }
 
     @GetMapping
@@ -30,6 +35,18 @@ public class CourseController {
     @GetMapping("/{courseId}")
     public Course getCourse(@PathVariable Long courseId) {
         return findCourse(courseId);
+    }
+
+    @GetMapping("/{courseId}/summary")
+    public CourseSummary getCourseSummary(@PathVariable Long courseId) {
+        return summaryService.summarize(findCourse(courseId));
+    }
+
+    @GetMapping("/summary")
+    public List<CourseSummary> getAllSummaries() {
+        return courseRepository.findAll().stream()
+                .map(summaryService::summarize)
+                .toList();
     }
 
     @PostMapping
