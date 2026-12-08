@@ -20,6 +20,17 @@ public class ChapterController {
         this.topicRepository = topicRepository;
     }
 
+    @GetMapping("/{chapterId}")
+    public Chapter getChapter(@PathVariable Long chapterId) {
+        return findChapter(chapterId);
+    }
+
+    @GetMapping("/topics/{topicId}")
+    public Topic getTopic(@PathVariable Long topicId) {
+        return topicRepository.findById(topicId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Topic " + topicId + " not found"));
+    }
+
     @PostMapping("/{chapterId}/topics")
     @ResponseStatus(HttpStatus.CREATED)
     public Topic addTopic(@PathVariable Long chapterId, @RequestBody Topic topic) {

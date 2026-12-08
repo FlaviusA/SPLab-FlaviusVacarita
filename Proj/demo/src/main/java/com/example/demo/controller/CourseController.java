@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/courses")
 public class CourseController {
@@ -18,6 +20,16 @@ public class CourseController {
     public CourseController(CourseRepository courseRepository, ChapterRepository chapterRepository) {
         this.courseRepository = courseRepository;
         this.chapterRepository = chapterRepository;
+    }
+
+    @GetMapping
+    public List<Course> getAllCourses() {
+        return courseRepository.findAll();
+    }
+
+    @GetMapping("/{courseId}")
+    public Course getCourse(@PathVariable Long courseId) {
+        return findCourse(courseId);
     }
 
     @PostMapping
