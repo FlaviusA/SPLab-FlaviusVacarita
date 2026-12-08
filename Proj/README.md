@@ -12,8 +12,8 @@ Course → Chapter → Topic → [Note, Link, Difficulty (1-5), Study time (mins
 ./gradlew bootRun
 ```
 
-- Web interface: http://localhost:8080
-- H2 console: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:file:./data/studydb`, user `sa`)
+- Web interface: http://localhost:8081
+- H2 console: http://localhost:8081/h2-console (JDBC URL `jdbc:h2:file:./data/studydb`, user `sa`)
 
 An example course ("Design Patterns") is inserted on the first start.
 
@@ -34,7 +34,7 @@ An example course ("Design Patterns") is inserted on the first start.
 Example:
 
 ```bash
-curl -X POST localhost:8080/api/courses -H 'Content-Type: application/json' \
+curl -X POST localhost:8081/api/courses -H 'Content-Type: application/json' \
      -d '{"name":"Algorithms","description":"Sorting and searching"}'
 ```
 
