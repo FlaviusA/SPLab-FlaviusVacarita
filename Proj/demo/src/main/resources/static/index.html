@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Study Planner</h1>
+    <p>Course &rarr; Chapter &rarr; Topic</p>
+</header>
+
+<main>
+    <section class="forms">
+        <form id="courseForm" class="card">
+            <h2>Add course</h2>
+            <input name="name" placeholder="Course name" required>
+            <input name="description" placeholder="Description">
+            <button type="submit">Add course</button>
+        </form>
+
+        <form id="chapterForm" class="card">
+            <h2>Add chapter</h2>
+            <select name="courseId" required></select>
+            <input name="title" placeholder="Chapter title" required>
+            <button type="submit">Add chapter</button>
+        </form>
+
+        <form id="topicForm" class="card">
+            <h2>Add topic</h2>
+            <select name="chapterId" required></select>
+            <input name="name" placeholder="Topic name" required>
+            <textarea name="note" placeholder="Note"></textarea>
+            <input name="link" type="url" placeholder="Link (https://...)">
+            <label>Difficulty (1-5)
+                <input name="difficulty" type="number" min="1" max="5" value="3" required>
+            </label>
+            <label>Study time (minutes)
+                <input name="studyMinutes" type="number" min="0" value="30" required>
+            </label>
+            <button type="submit">Add topic</button>
+        </form>
+        <p id="message"></p>
+    </section>
+
+    <section class="tree">
+        <h2>Courses</h2>
+        <div id="tree"></div>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
